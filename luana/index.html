@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#C2185B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Glicemia Luana">
+<link rel="manifest" href="manifest.json">
+<title>Glicemia da Luana</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-50: #FFF0F6;
+    --pink-100: #FFD6E7;
+    --pink-200: #FFADD2;
+    --pink-400: #F06292;
+    --pink-600: #C2185B;
+    --pink-800: #880E4F;
+    --rose-400: #D4537E;
+    --green-50: #F0FFF4;
+    --green-200: #C6F6D5;
+    --green-600: #2F855A;
+    --red-50: #FFF5F5;
+    --red-200: #FED7D7;
+    --red-600: #C53030;
+    --amber-50: #FFFBEB;
+    --amber-200: #FDE68A;
+    --amber-600: #D97706;
+    --gray-50: #FAFAFA;
+    --gray-100: #F5F5F5;
+    --gray-200: #E5E5E5;
+    --gray-400: #A3A3A3;
+    --gray-600: #525252;
+    --gray-800: #1F1F1F;
+    --white: #FFFFFF;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 16px rgba(194,24,91,0.10);
+    --shadow-card: 0 1px 4px rgba(0,0,0,0.07);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--pink-50);
+    color: var(--gray-800);
+    min-height: 100vh;
+    max-width: 430px;
+    margin: 0 auto;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--pink-600) 0%, var(--rose-400) 100%);
+    padding: 48px 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -30px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+  }
+  .greeting {
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+  }
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: white;
+    line-height: 1.1;
+  }
+  .header-emoji {
+    font-size: 36px;
+    position: relative; z-index: 1;
+  }
+  .header-date {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .tab {
+    flex: 1;
+    padding: 14px 4px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gray-400);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tab.active {
+    color: var(--pink-600);
+    border-bottom-color: var(--pink-600);
+  }
+
+  /* MAIN */
+  .main { padding: 16px; padding-bottom: 32px; }
+
+  /* VIEW */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* DATE SELECTOR */
+  .date-bar {
+    display: flex;
+    align-items: center;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-card);
+    gap: 12px;
+  }
+  .date-bar input[type="date"] {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-800);
+    background: transparent;
+    cursor: pointer;
+  }
+  .date-nav {
+    background: var(--pink-50);
+    border: none;
+    border-radius: 8px;
+    width: 34px; height: 34px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--pink-600);
+    transition: background 0.15s;
+  }
+  .date-nav:active { background: var(--pink-100); }
+
+  /* MEAL CARDS */
+  .meal-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+  }
+  .meal-header {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .meal-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .meal-icon.jejum { background: #E8F5E9; }
+  .meal-icon.cafe { background: #FFF3E0; }
+  .meal-icon.almoco { background: #E3F2FD; }
+  .meal-icon.janta { background: #F3E5F5; }
+
+  .meal-info { flex: 1; }
+  .meal-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gray-800);
+  }
+  .meal-limit {
+    font-size: 12px;
+    color: var(--gray-400);
+    font-weight: 500;
+    margin-top: 1px;
+  }
+  .meal-value {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .value-badge {
+    font-size: 18px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+    line-height: 1;
+  }
+  .value-badge.normal { background: var(--green-50); color: var(--green-600); }
+  .value-badge.alto { background: var(--red-50); color: var(--red-600); }
+  .value-badge.empty { background: var(--gray-100); color: var(--gray-400); font-size: 14px; }
+
+  .meal-body {
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--gray-100);
+  }
+
+  /* INPUT SECTION */
+  .input-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    align-items: center;
+  }
+  .gluc-input {
+    flex: 1;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gray-800);
+    outline: none;
+    transition: border-color 0.2s;
+    text-align: center;
+    background: var(--gray-50);
+  }
+  .gluc-input:focus { border-color: var(--pink-400); background: var(--white); }
+  .unit-label {
+    font-size: 13px;
+    color: var(--gray-400);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .save-btn {
+    background: var(--pink-600);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .save-btn:active { background: var(--pink-800); transform: scale(0.97); }
+
+  /* ALERT MESSAGE */
+  .alert-box {
+    display: none;
+    background: var(--red-50);
+    border: 1px solid var(--red-200);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--red-600);
+    font-weight: 600;
+  }
+  .alert-box.show { display: block; }
+
+  .food-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray-600);
+    margin-top: 12px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .food-textarea {
+    width: 100%;
+    border: 1.5px solid var(--red-200);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: var(--gray-800);
+    outline: none;
+    resize: none;
+    min-height: 70px;
+    background: var(--red-50);
+    transition: border-color 0.2s;
+  }
+  .food-textarea:focus { border-color: var(--red-600); }
+
+  /* SUMMARY CARDS (topo do dia) */
+  .day-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .summary-card {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--gray-200);
+    text-align: center;
+  }
+  .summary-label {
+    font-size: 11px;
+    color: var(--gray-400);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .summary-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--gray-800);
+    margin-top: 2px;
+  }
+  .summary-value.ok { color: var(--green-600); }
+  .summary-value.alert { color: var(--red-600); }
+
+  /* HISTÓRICO */
+  .history-group { margin-bottom: 20px; }
+  .history-date-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--pink-600);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--pink-100);
+  }
+  .history-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--gray-200);
+  }
+  .history-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .history-info { flex: 1; }
+  .history-meal-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gray-800);
+  }
+  .history-food {
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-top: 3px;
+    font-style: italic;
+    line-height: 1.4;
+  }
+  .history-val {
+    font-size: 18px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .history-val.ok { color: var(--green-600); }
+  .history-val.alto { color: var(--red-600); }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--gray-400);
+  }
+  .empty-state .es-icon { font-size: 52px; margin-bottom: 12px; }
+  .empty-state p { font-size: 15px; font-weight: 600; }
+  .empty-state span { font-size: 13px; display: block; margin-top: 4px; }
+
+  /* GRÁFICO TAB */
+  .chart-container {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--gray-200);
+  }
+  .chart-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gray-600);
+    margin-bottom: 14px;
+  }
+  canvas { width: 100% !important; }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--gray-600);
+    font-weight: 600;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  /* DELETE BTN */
+  .delete-btn {
+    background: none;
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--gray-400);
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .delete-btn:active { background: var(--red-50); color: var(--red-600); border-color: var(--red-200); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--gray-800);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 9999;
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), opacity 0.3s;
+    opacity: 0;
+    white-space: nowrap;
+    max-width: 90vw;
+    text-align: center;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* TOGGLE ARROW */
+  .toggle-arrow {
+    font-size: 16px;
+    color: var(--gray-400);
+    transition: transform 0.2s;
+  }
+  .toggle-arrow.open { transform: rotate(180deg); }
+
+  .collapse-content { display: none; }
+  .collapse-content.open { display: block; }
+
+  /* month filter */
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .filter-row input[type="month"] {
+    flex: 1;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-800);
+    outline: none;
+    background: var(--white);
+    cursor: pointer;
+  }
+  .filter-label {
+    font-size: 13px;
+    color: var(--gray-400);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="greeting">Olá, bem-vinda! 💕</div>
+      <div class="name">Luana</div>
+      <div class="header-date" id="headerDate"></div>
+    </div>
+    <div class="header-emoji">🩸</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('today')">Hoje</div>
+  <div class="tab" onclick="switchTab('history')">Histórico</div>
+  <div class="tab" onclick="switchTab('chart')">Gráfico</div>
+</div>
+
+<div class="main">
+
+  <!-- TODAY VIEW -->
+  <div class="view active" id="view-today">
+    <div class="date-bar">
+      <button class="date-nav" onclick="changeDate(-1)">‹</button>
+      <input type="date" id="dateInput" onchange="onDateChange()">
+      <button class="date-nav" onclick="changeDate(1)">›</button>
+    </div>
+
+    <div class="day-summary" id="daySummary"></div>
+
+    <!-- JEJUM -->
+    <div class="meal-card" id="card-jejum">
+      <div class="meal-header" onclick="toggleCard('jejum')">
+        <div class="meal-icon jejum">🌙</div>
+        <div class="meal-info">
+          <div class="meal-name">Jejum</div>
+          <div class="meal-limit">Limite normal: ≤ 95 mg/dL</div>
+        </div>
+        <div class="meal-value">
+          <div class="value-badge" id="badge-jejum">—</div>
+        </div>
+        <div class="toggle-arrow" id="arrow-jejum">▼</div>
+      </div>
+      <div class="collapse-content open" id="body-jejum">
+        <div class="meal-body">
+          <div class="input-row">
+            <input type="number" class="gluc-input" id="input-jejum" placeholder="0" min="0" max="500" oninput="onValueInput('jejum')">
+            <span class="unit-label">mg/dL</span>
+            <button class="save-btn" onclick="saveMeal('jejum')">Salvar</button>
+          </div>
+          <div class="alert-box" id="alert-jejum">
+            ⚠️ Glicemia em jejum elevada! Anote o que comeu antes de dormir:
+          </div>
+          <div id="food-section-jejum" style="display:none">
+            <div class="food-label">📝 O que você comeu?</div>
+            <textarea class="food-textarea" id="food-jejum" placeholder="Ex: pão integral, queijo, suco..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAFÉ DA MANHÃ -->
+    <div class="meal-card" id="card-cafe">
+      <div class="meal-header" onclick="toggleCard('cafe')">
+        <div class="meal-icon cafe">☕</div>
+        <div class="meal-info">
+          <div class="meal-name">Pós Café da Manhã</div>
+          <div class="meal-limit">Limite normal: ≤ 120 mg/dL</div>
+        </div>
+        <div class="meal-value">
+          <div class="value-badge" id="badge-cafe">—</div>
+        </div>
+        <div class="toggle-arrow" id="arrow-cafe">▼</div>
+      </div>
+      <div class="collapse-content" id="body-cafe">
+        <div class="meal-body">
+          <div class="input-row">
+            <input type="number" class="gluc-input" id="input-cafe" placeholder="0" min="0" max="500" oninput="onValueInput('cafe')">
+            <span class="unit-label">mg/dL</span>
+            <button class="save-btn" onclick="saveMeal('cafe')">Salvar</button>
+          </div>
+          <div class="alert-box" id="alert-cafe">⚠️ Glicemia pós café elevada! Anote o que você comeu:</div>
+          <div id="food-section-cafe" style="display:none">
+            <div class="food-label">📝 O que você comeu no café?</div>
+            <textarea class="food-textarea" id="food-cafe" placeholder="Ex: tapioca, ovo, fruta, café com leite..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALMOÇO -->
+    <div class="meal-card" id="card-almoco">
+      <div class="meal-header" onclick="toggleCard('almoco')">
+        <div class="meal-icon almoco">🍽️</div>
+        <div class="meal-info">
+          <div class="meal-name">Pós Almoço</div>
+          <div class="meal-limit">Limite normal: ≤ 120 mg/dL</div>
+        </div>
+        <div class="meal-value">
+          <div class="value-badge" id="badge-almoco">—</div>
+        </div>
+        <div class="toggle-arrow" id="arrow-almoco">▼</div>
+      </div>
+      <div class="collapse-content" id="body-almoco">
+        <div class="meal-body">
+          <div class="input-row">
+            <input type="number" class="gluc-input" id="input-almoco" placeholder="0" min="0" max="500" oninput="onValueInput('almoco')">
+            <span class="unit-label">mg/dL</span>
+            <button class="save-btn" onclick="saveMeal('almoco')">Salvar</button>
+          </div>
+          <div class="alert-box" id="alert-almoco">⚠️ Glicemia pós almoço elevada! Anote o que você comeu:</div>
+          <div id="food-section-almoco" style="display:none">
+            <div class="food-label">📝 O que você comeu no almoço?</div>
+            <textarea class="food-textarea" id="food-almoco" placeholder="Ex: arroz, feijão, frango, salada..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JANTAR -->
+    <div class="meal-card" id="card-janta">
+      <div class="meal-header" onclick="toggleCard('janta')">
+        <div class="meal-icon janta">🌙</div>
+        <div class="meal-info">
+          <div class="meal-name">Pós Jantar</div>
+          <div class="meal-limit">Limite normal: ≤ 120 mg/dL</div>
+        </div>
+        <div class="meal-value">
+          <div class="value-badge" id="badge-janta">—</div>
+        </div>
+        <div class="toggle-arrow" id="arrow-janta">▼</div>
+      </div>
+      <div class="collapse-content" id="body-janta">
+        <div class="meal-body">
+          <div class="input-row">
+            <input type="number" class="gluc-input" id="input-janta" placeholder="0" min="0" max="500" oninput="onValueInput('janta')">
+            <span class="unit-label">mg/dL</span>
+            <button class="save-btn" onclick="saveMeal('janta')">Salvar</button>
+          </div>
+          <div class="alert-box" id="alert-janta">⚠️ Glicemia pós jantar elevada! Anote o que você comeu:</div>
+          <div id="food-section-janta" style="display:none">
+            <div class="food-label">📝 O que você comeu no jantar?</div>
+            <textarea class="food-textarea" id="food-janta" placeholder="Ex: sopa, peixe, legumes, vitamina..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY VIEW -->
+  <div class="view" id="view-history">
+    <div class="filter-row">
+      <span class="filter-label">Mês:</span>
+      <input type="month" id="monthFilter" onchange="renderHistory()">
+    </div>
+    <div id="historyList"></div>
+  </div>
+
+  <!-- CHART VIEW -->
+  <div class="view" id="view-chart">
+    <div class="filter-row">
+      <span class="filter-label">Mês:</span>
+      <input type="month" id="chartMonthFilter" onchange="renderChart()">
+    </div>
+    <div class="chart-container">
+      <div class="chart-title">📈 Evolução da Glicemia</div>
+      <canvas id="mainChart" height="220"></canvas>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#4CAF50"></div> Jejum</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#FF9800"></div> Café</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#2196F3"></div> Almoço</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#9C27B0"></div> Jantar</div>
+      </div>
+    </div>
+    <div class="chart-container">
+      <div class="chart-title">📊 Média por Refeição</div>
+      <canvas id="avgChart" height="180"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const MEALS = {
+  jejum: { name: 'Jejum', icon: '🌙', limit: 95 },
+  cafe:  { name: 'Pós Café', icon: '☕', limit: 120 },
+  almoco:{ name: 'Pós Almoço', icon: '🍽️', limit: 120 },
+  janta: { name: 'Pós Jantar', icon: '🌙', limit: 120 }
+};
+
+let currentDate = todayStr();
+let chartInstance = null;
+let avgChartInstance = null;
+
+function todayStr() {
+  return new Date().toISOString().slice(0,10);
+}
+
+function getData() {
+  try { return JSON.parse(localStorage.getItem('glicemia_luana') || '{}'); }
+  catch(e) { return {}; }
+}
+function saveData(d) { localStorage.setItem('glicemia_luana', JSON.stringify(d)); }
+
+function getDay(date) {
+  const d = getData();
+  return d[date] || {};
+}
+function setDay(date, dayData) {
+  const d = getData();
+  d[date] = dayData;
+  saveData(d);
+}
+
+// INIT
+window.addEventListener('DOMContentLoaded', () => {
+  const now = new Date();
+  document.getElementById('headerDate').textContent = now.toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  document.getElementById('dateInput').value = currentDate;
+
+  const nowMonth = now.toISOString().slice(0,7);
+  document.getElementById('monthFilter').value = nowMonth;
+  document.getElementById('chartMonthFilter').value = nowMonth;
+
+  loadDay(currentDate);
+  renderHistory();
+
+  // service worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  }
+});
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    const ids = ['today','history','chart'];
+    t.classList.toggle('active', ids[i] === tab);
+    document.getElementById('view-'+ids[i]).classList.toggle('active', ids[i] === tab);
+  });
+  if (tab === 'chart') setTimeout(renderChart, 100);
+  if (tab === 'history') renderHistory();
+}
+
+function onDateChange() {
+  currentDate = document.getElementById('dateInput').value;
+  loadDay(currentDate);
+}
+
+function changeDate(delta) {
+  const d = new Date(currentDate + 'T12:00:00');
+  d.setDate(d.getDate() + delta);
+  currentDate = d.toISOString().slice(0,10);
+  document.getElementById('dateInput').value = currentDate;
+  loadDay(currentDate);
+}
+
+function loadDay(date) {
+  const day = getDay(date);
+  Object.keys(MEALS).forEach(meal => {
+    const entry = day[meal] || {};
+    const val = entry.value;
+    const food = entry.food || '';
+    const limit = MEALS[meal].limit;
+    const high = val && val > limit;
+
+    // badge
+    const badge = document.getElementById('badge-'+meal);
+    if (val) {
+      badge.textContent = val + ' mg/dL';
+      badge.className = 'value-badge ' + (high ? 'alto' : 'normal');
+    } else {
+      badge.textContent = '—';
+      badge.className = 'value-badge empty';
+    }
+
+    // input
+    document.getElementById('input-'+meal).value = val || '';
+
+    // alert & food
+    document.getElementById('alert-'+meal).classList.toggle('show', !!high);
+    document.getElementById('food-section-'+meal).style.display = high ? 'block' : 'none';
+    document.getElementById('food-'+meal).value = food;
+  });
+
+  renderDaySummary(date);
+}
+
+function renderDaySummary(date) {
+  const day = getDay(date);
+  let count = 0, altos = 0;
+  const vals = [];
+  Object.keys(MEALS).forEach(meal => {
+    const v = day[meal]?.value;
+    if (v) { count++; vals.push(v); if (v > MEALS[meal].limit) altos++; }
+  });
+  const avg = vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : null;
+
+  document.getElementById('daySummary').innerHTML = `
+    <div class="summary-card">
+      <div class="summary-label">Registros</div>
+      <div class="summary-value">${count}/4</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Média</div>
+      <div class="summary-value ${avg ? (avg > 110 ? 'alert' : 'ok') : ''}">${avg ? avg+' mg/dL' : '—'}</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Alertas</div>
+      <div class="summary-value ${altos > 0 ? 'alert' : 'ok'}">${altos}</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Status</div>
+      <div class="summary-value ${altos === 0 && count > 0 ? 'ok' : (altos > 0 ? 'alert' : '')}">${count === 0 ? '—' : (altos === 0 ? '✓ Ok' : '⚠ Alto')}</div>
+    </div>
+  `;
+}
+
+function onValueInput(meal) {
+  const val = parseInt(document.getElementById('input-'+meal).value);
+  const limit = MEALS[meal].limit;
+  const high = val && val > limit;
+  document.getElementById('alert-'+meal).classList.toggle('show', !!high);
+  document.getElementById('food-section-'+meal).style.display = high ? 'block' : 'none';
+}
+
+function saveMeal(meal) {
+  const val = parseInt(document.getElementById('input-'+meal).value);
+  if (!val || val < 1 || val > 600) { showToast('⚠️ Digite um valor válido!'); return; }
+  const food = document.getElementById('food-'+meal).value.trim();
+  const limit = MEALS[meal].limit;
+  const high = val > limit;
+
+  const day = getDay(currentDate);
+  day[meal] = { value: val, food: high ? food : '', savedAt: new Date().toTimeString().slice(0,5) };
+  setDay(currentDate, day);
+
+  loadDay(currentDate);
+  showToast('✅ Salvo com sucesso!');
+  renderHistory();
+}
+
+function toggleCard(meal) {
+  const body = document.getElementById('body-'+meal);
+  const arrow = document.getElementById('arrow-'+meal);
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// HISTORY
+function renderHistory() {
+  const monthVal = document.getElementById('monthFilter').value;
+  const data = getData();
+  const filtered = Object.keys(data)
+    .filter(d => d.startsWith(monthVal))
+    .sort((a,b) => b.localeCompare(a));
+
+  const el = document.getElementById('historyList');
+  if (!filtered.length) {
+    el.innerHTML = `<div class="empty-state"><div class="es-icon">📋</div><p>Nenhum registro encontrado</p><span>Comece registrando sua glicemia na aba "Hoje"</span></div>`;
+    return;
+  }
+
+  el.innerHTML = filtered.map(date => {
+    const day = data[date];
+    const dateObj = new Date(date + 'T12:00:00');
+    const dateLabel = dateObj.toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'long' });
+
+    const rows = Object.keys(MEALS).map(meal => {
+      const entry = day[meal];
+      if (!entry?.value) return '';
+      const high = entry.value > MEALS[meal].limit;
+      return `<div class="history-row">
+        <div class="history-icon">${MEALS[meal].icon}</div>
+        <div class="history-info">
+          <div class="history-meal-name">${MEALS[meal].name}</div>
+          ${entry.food ? `<div class="history-food">🍴 ${entry.food}</div>` : ''}
+          ${entry.savedAt ? `<div class="history-food">🕐 ${entry.savedAt}</div>` : ''}
+        </div>
+        <div class="history-val ${high?'alto':'ok'}">${entry.value}<span style="font-size:10px;font-weight:500"> mg/dL</span></div>
+        <button class="delete-btn" onclick="deleteEntry('${date}','${meal}')">🗑</button>
+      </div>`;
+    }).join('');
+
+    if (!rows.trim()) return '';
+    return `<div class="history-group">
+      <div class="history-date-label">📅 ${dateLabel}</div>
+      ${rows}
+    </div>`;
+  }).join('');
+}
+
+function deleteEntry(date, meal) {
+  if (!confirm('Apagar este registro?')) return;
+  const d = getData();
+  if (d[date]) {
+    delete d[date][meal];
+    if (!Object.keys(d[date]).length) delete d[date];
+    saveData(d);
+    renderHistory();
+    loadDay(currentDate);
+    showToast('🗑️ Registro apagado');
+  }
+}
+
+// CHART
+function renderChart() {
+  const monthVal = document.getElementById('chartMonthFilter').value;
+  const data = getData();
+  const filtered = Object.keys(data)
+    .filter(d => d.startsWith(monthVal))
+    .sort();
+
+  const labels = filtered.map(d => {
+    const obj = new Date(d + 'T12:00:00');
+    return obj.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'});
+  });
+
+  const datasets = {
+    jejum:  { label:'Jejum',   data:[], borderColor:'#4CAF50', backgroundColor:'rgba(76,175,80,0.15)', tension:0.4, pointRadius:5 },
+    cafe:   { label:'Café',    data:[], borderColor:'#FF9800', backgroundColor:'rgba(255,152,0,0.15)',  tension:0.4, pointRadius:5 },
+    almoco: { label:'Almoço',  data:[], borderColor:'#2196F3', backgroundColor:'rgba(33,150,243,0.15)',tension:0.4, pointRadius:5 },
+    janta:  { label:'Jantar',  data:[], borderColor:'#9C27B0', backgroundColor:'rgba(156,39,176,0.15)',tension:0.4, pointRadius:5 },
+  };
+
+  filtered.forEach(d => {
+    const day = data[d] || {};
+    Object.keys(datasets).forEach(meal => {
+      datasets[meal].data.push(day[meal]?.value || null);
+    });
+  });
+
+  const ctx = document.getElementById('mainChart').getContext('2d');
+  if (chartInstance) chartInstance.destroy();
+  chartInstance = new Chart(ctx, {
+    type: 'line',
+    data: { labels, datasets: Object.values(datasets) },
+    options: {
+      responsive: true,
+      interaction: { mode:'index', intersect:false },
+      plugins: {
+        legend: { display:false },
+        tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw ?? '—'} mg/dL` } }
+      },
+      scales: {
+        y: {
+          min: 60, suggestedMax: 180,
+          grid: { color: 'rgba(0,0,0,0.05)' },
+          ticks: { font:{ family:'Nunito', size:11 }, callback: v => v + ' mg/dL' }
+        },
+        x: { grid:{ display:false }, ticks:{ font:{ family:'Nunito', size:11 } } }
+      }
+    }
+  });
+
+  // avg chart
+  const avgs = Object.keys(MEALS).map(meal => {
+    const vals = filtered.map(d => data[d]?.[meal]?.value).filter(Boolean);
+    return vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : 0;
+  });
+
+  const ctx2 = document.getElementById('avgChart').getContext('2d');
+  if (avgChartInstance) avgChartInstance.destroy();
+  avgChartInstance = new Chart(ctx2, {
+    type: 'bar',
+    data: {
+      labels: ['Jejum', 'Café', 'Almoço', 'Jantar'],
+      datasets: [{
+        data: avgs,
+        backgroundColor: ['rgba(76,175,80,0.7)','rgba(255,152,0,0.7)','rgba(33,150,243,0.7)','rgba(156,39,176,0.7)'],
+        borderColor: ['#4CAF50','#FF9800','#2196F3','#9C27B0'],
+        borderWidth: 2,
+        borderRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display:false },
+        tooltip: { callbacks: { label: ctx => `Média: ${ctx.raw} mg/dL` } }
+      },
+      scales: {
+        y: {
+          min: 0, suggestedMax: 160,
+          grid: { color:'rgba(0,0,0,0.05)' },
+          ticks: { font:{family:'Nunito',size:11}, callback: v => v+' mg/dL' }
+        },
+        x: { grid:{display:false}, ticks:{font:{family:'Nunito',size:11}} }
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>
